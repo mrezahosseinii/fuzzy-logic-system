@@ -1,0 +1,49 @@
+[System]
+Name='MyFis'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='bisector'
+
+[Input1]
+Name='Velocity'
+Range=[0 140]
+NumMFs=3
+MF1='LS':'trapmf',[-1000000 -1000000 30 50]
+MF2='MS':'trapmf',[30 50 70 90]
+MF3='HS':'trapmf',[70 90 1000000 1000000]
+
+[Input2]
+Name='Distance'
+Range=[0 50]
+NumMFs=3
+MF1='SD':'trapmf',[-1000000 -1000000 5 15]
+MF2='MD':'trapmf',[5 15 25 35]
+MF3='LD':'trapmf',[25 35 50 50]
+
+[Output1]
+Name='Acceleration'
+Range=[-1 1]
+NumMFs=5
+MF1='NB':'trapmf',[-1000000 -1000000 -0.8 -0.6]
+MF2='N':'trapmf',[-0.8 -0.6 -0.4 0.2]
+MF3='ZR':'trapmf',[-0.4 -0.2 0.2 0.4]
+MF4='P':'trapmf',[0.2 0.4 0.6 0.8]
+MF5='PB':'trapmf',[0.6 0.8 1000000 1000000]
+
+[Rules]
+1 1, 3 (1) : 1
+1 2, 4 (1) : 1
+1 3, 5 (1) : 1
+2 1, 2 (1) : 1
+2 2, 3 (1) : 1
+2 3, 4 (1) : 1
+3 1, 1 (1) : 1
+3 2, 2 (1) : 1
+3 3, 3 (1) : 1
